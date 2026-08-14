@@ -33,6 +33,7 @@ type Education struct {
 	Degree      string
 	Year        string
 	Image       string
+	ImageFull   string
 	VerifyURL   string
 }
 
@@ -42,4 +43,5 @@ type PageData struct {
 	Skills     []SkillGroup
 	Education  []Education
 	Year       string
+	CSS        string
 }

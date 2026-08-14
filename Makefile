@@ -46,8 +46,6 @@ install:
 	@command -v templ >/dev/null 2>&1 || go install github.com/a-h/templ/cmd/templ@latest
 	@command -v unocss >/dev/null 2>&1 || npm install -g unocss
 	@command -v air >/dev/null 2>&1 || go install github.com/air-verse/air@latest
-	@echo "Downloading Alpine.js CSP build..."
-	@curl -sL https://cdn.jsdelivr.net/npm/@alpinejs/csp/dist/cdn.min.js -o assets/js/cdn.min.js 2>/dev/null || echo "Alpine.js: skip (curl not available or already exists)"
 	@echo "Dependencies installed."
 
 # ── Clean ──────────────────────────────────────────────────

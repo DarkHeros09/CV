@@ -2,36 +2,47 @@ package layout
 
 import "cv-website/model"
 
-templ Header(profile model.Profile) {
+templ Header(data model.PageData) {
 	<head>
 		<meta charset="UTF-8"/>
 		<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-		<meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)"/>
-		<meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)"/>
-		<meta name="description" content={ profile.Name + " — " + profile.Title }/>
-		<meta name="author" content={ profile.Name }/>
+		<meta name="color-scheme" content="light dark"/>
+		<meta name="theme-color" content="#0a0f14" media="(prefers-color-scheme: dark)"/>
+		<meta name="theme-color" content="#f7f8f6" media="(prefers-color-scheme: light)"/>
+		<meta name="description" content={ data.Profile.Name + " — " + data.Profile.Title }/>
+		<meta name="author" content={ data.Profile.Name }/>
 
-		<meta property="og:title" content={ profile.Name + " · Portfolio" }/>
-		<meta property="og:description" content={ profile.Title }/>
+		<meta property="og:title" content={ data.Profile.Name + " · Portfolio" }/>
+		<meta property="og:description" content={ data.Profile.Title }/>
 		<meta property="og:type" content="website"/>
 		<meta property="og:url" content="https://mnbenghuzzi.github.io"/>
 
-		<title>{ profile.Name + " · CV" }</title>
+		<title>{ data.Profile.Name + " · CV" }</title>
 
 		<link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg"/>
-		<link rel="preload" as="style" href="assets/css/input.css"/>
-		<link rel="stylesheet" href="assets/css/input.css"/>
-		<link rel="preload" as="image" href="assets/images/mnb.jpg"/>
+		<link rel="preload" as="image" href="assets/images/mnb.webp"/>
+
+		@templ.Raw("<style>" + data.CSS + "</style>")
 
 		<script>
-			(function() {
-				var theme = localStorage.getItem('theme');
-				if (theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-					document.documentElement.classList.add('dark');
+			(function () {
+				function apply(dark) {
+					document.documentElement.classList.toggle('dark', dark);
+					try {
+						localStorage.setItem('theme', dark ? 'dark' : 'light');
+					} catch (e) { /* storage unavailable */ }
 				}
+				window.toggleTheme = function () {
+					apply(!document.documentElement.classList.contains('dark'));
+				};
+
+				// Resolve the initial theme before first paint to avoid any flicker.
+				var saved = null;
+				try { saved = localStorage.getItem('theme'); } catch (e) {}
+				apply(saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches);
 			})();
 		</script>
 
-		<script defer src="assets/js/cdn.min.js"></script>
+		<script type="module" src="assets/js/datastar.js"></script>
 	</head>
 }

@@ -4,11 +4,7 @@ import "cv-website/model"
 
 templ ExperienceSection(exp []model.Experience) {
 	<section id="experience" class="section-container py-12">
-		<div class="section-heading">
-			<span class="text-accent">{ ">" }</span>
-			<h2 class="font-mono text-lg font-semibold text-foreground">Experience</h2>
-			<div class="section-heading-line"></div>
-		</div>
+		@SectionHeading("experience")
 		<div class="flex flex-col gap-6">
 			for _, e := range exp {
 				<div class="card-base">
@@ -20,7 +16,7 @@ templ ExperienceSection(exp []model.Experience) {
 						<ul class="space-y-2">
 							for _, h := range e.Highlights {
 								<li class="text-sm text-muted-foreground flex items-start gap-2">
-									<span class="text-accent mt-0.5 shrink-0">{ "·" }</span>
+									<span class="text-accent mt-0.5 shrink-0" aria-hidden="true">{ "·" }</span>
 									<span>{ h }</span>
 								</li>
 							}

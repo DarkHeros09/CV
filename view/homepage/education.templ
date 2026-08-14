@@ -4,54 +4,27 @@ import "cv-website/model"
 
 templ EducationSection(edu []model.Education) {
 	<section id="education" class="section-container py-12">
-		<div class="section-heading">
-			<span class="text-accent">{ ">" }</span>
-			<h2 class="font-mono text-lg font-semibold text-foreground">Education</h2>
-			<div class="section-heading-line"></div>
-		</div>
+		@SectionHeading("education")
 		<div class="flex flex-col gap-8">
 			for _, e := range edu {
 				<div class="card-base flex flex-col sm:flex-row gap-6 items-start">
 					if e.Image != "" {
 						<div class="shrink-0">
-							<div x-data="{ open: false }" class="relative">
-								<button
-									@click="open = true"
-									class="block rounded-md border border-border overflow-hidden cursor-zoom-in hover:border-accent/60 transition-colors"
-								>
-									<img
-										src={ e.Image }
-										alt={ e.Degree }
-										width="192"
-										height="128"
-										class="w-48 h-32 object-cover block"
-										loading="lazy"
-									/>
-								</button>
-								<div
-									x-show="open"
-									x-cloak
-									x-transition.opacity
-									class="fixed inset-0 z-200 flex items-center justify-center bg-black/70 p-4 overscroll-contain"
-									@click.self="open = false"
-									@keydown.escape.window="open = false"
-								>
-									<button
-										@click="open = false"
-										class="absolute top-4 right-4 p-2 text-white/70 hover:text-white transition-colors"
-										aria-label="Close"
-									>
-										<svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-											<path d="M18 6L6 18"/><path d="M6 6l12 12"/>
-										</svg>
-									</button>
-									<img
-										src={ e.Image }
-										alt={ e.Degree }
-										class="max-w-full max-h-[90vh] rounded-md"
-									/>
-								</div>
-							</div>
+							<button
+								type="button"
+								data-on:click={ "($activeImage = '" + e.ImageFull + "', $activeAlt = '" + e.Degree + "', $open = true)" }
+								class="block rounded-md border border-border overflow-hidden cursor-zoom-in hover:border-accent/60 transition-colors"
+							>
+								<img
+									src={ e.Image }
+									alt={ "Certificate: " + e.Degree }
+									width="192"
+									height="128"
+									class="w-48 h-32 object-cover block"
+									loading="lazy"
+									decoding="async"
+								/>
+							</button>
 						</div>
 					}
 					<div class="flex flex-col gap-3">
@@ -79,6 +52,34 @@ templ EducationSection(edu []model.Education) {
 			}
 		</div>
 	</section>
+	<div
+		data-signals="{open: false, activeImage: '', activeAlt: ''}"
+		data-show="$open"
+		data-on:keydown__window="evt.key === 'Escape' && ($open = false)"
+		class="fixed inset-0 z-200 flex items-center justify-center p-4 overscroll-contain"
+		style="display: none"
+		role="dialog"
+		aria-modal="true"
+		aria-label="Certificate preview"
+	>
+		<div class="absolute inset-0 bg-black/75" data-on:click="$open = false"></div>
+		<button
+			type="button"
+			data-on:click="$open = false"
+			class="absolute top-4 right-4 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-black/50 text-white/80 hover:bg-black/75 hover:text-white"
+			aria-label="Close"
+		>
+			<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+				<path d="M18 6L6 18"/><path d="M6 6l12 12"/>
+			</svg>
+		</button>
+		<img
+			data-attr:src="$activeImage"
+			data-attr:alt="$activeAlt"
+			class="relative z-10 max-w-full max-h-[90vh] rounded-md"
+			decoding="async"
+		/>
+	</div>
 }
 
 templ InstitutionIcon(institution string) {

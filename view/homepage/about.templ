@@ -2,11 +2,7 @@ package homepage
 
 templ About(bio string) {
 	<section id="about" class="section-container py-12">
-		<div class="section-heading">
-			<span class="text-accent">{ ">" }</span>
-			<h2 class="font-mono text-lg font-semibold text-foreground">About</h2>
-			<div class="section-heading-line"></div>
-		</div>
+		@SectionHeading("about")
 		<div class="bg-card border border-border rounded-lg p-6">
 			<p class="text-foreground leading-relaxed max-w-2xl">
 				{ bio }

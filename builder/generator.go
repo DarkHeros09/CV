@@ -27,6 +27,7 @@ func RunStaticGenerator() {
 
 	data := utils.CVData
 	data.Year = strconv.Itoa(time.Now().Year())
+	data.CSS = utils.InlineCSS()
 
 	var buf bytes.Buffer
 	if err := homepage.Show(data).Render(context.Background(), &buf); err != nil {
