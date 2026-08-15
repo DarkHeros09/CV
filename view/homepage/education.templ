@@ -55,17 +55,17 @@ templ EducationSection(edu []model.Education) {
 	<div
 		data-signals="{open: false, activeImage: '', activeAlt: ''}"
 		data-show="$open"
-		data-on:keydown__window="evt.key === 'Escape' && ($open = false)"
+		data-on:keydown__window={ "evt.key === 'Escape' && ($open = false, $activeImage = '" + transparentPixel + "', $activeAlt = '')" }
 		class="fixed inset-0 z-200 flex items-center justify-center p-4 overscroll-contain"
 		style="display: none"
 		role="dialog"
 		aria-modal="true"
 		aria-label="Certificate preview"
 	>
-		<div class="absolute inset-0 bg-black/75" data-on:click="$open = false"></div>
+		<div class="absolute inset-0 bg-black/75" data-on:click={ "($open = false, $activeImage = '" + transparentPixel + "', $activeAlt = '')" }></div>
 		<button
 			type="button"
-			data-on:click="$open = false"
+			data-on:click={ "($open = false, $activeImage = '" + transparentPixel + "', $activeAlt = '')" }
 			class="absolute top-4 right-4 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-black/50 text-white/80 hover:bg-black/75 hover:text-white"
 			aria-label="Close"
 		>
